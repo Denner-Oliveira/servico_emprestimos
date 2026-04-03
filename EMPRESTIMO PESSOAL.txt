@@ -1,0 +1,15 @@
+EMPRESTIMO PESSOAL
+	RENDA <= 3000
+	RENDA > 3000 E < 5000 -> < 30 ANOS -> SP
+
+EMPRESTIMO CONSIGNADO
+	RENDA >= 5000
+	
+EMPRESTIMO COM GARANTIA
+	RENDA <= 3000
+	RENDA > 3000 E < 5000 -> < 30 anos -> SP
+
+
+renda <= 3000 				-> garantia e pessoal
+renda > 3000 e < 5000 e < 30 anos e SP  -> garantia e pessoal
+renda > 5000  				->  consignado
