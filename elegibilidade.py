@@ -20,8 +20,6 @@ def verifica_elegibilidade(renda,idade,uf):
             "type":modalidades[2][0],
             "interest_rate":float(modalidades[2][1])
         })
-        # loans.append(modalidades[0])
-        # loans.append(modalidades[2])
     elif renda > 3000.00 and renda < 5000.00 and idade < 30 and uf == 'SP':
         loans.append({
             "type":modalidades[0][0],
@@ -31,14 +29,11 @@ def verifica_elegibilidade(renda,idade,uf):
             "type":modalidades[2][0],
             "interest_rate":float(modalidades[2][1])
         })
-        # loans.append(modalidades[0])
-        # loans.append(modalidades[2])
     elif renda >= 5000.00:  
         loans.append({
             "type":modalidades[1][0],
             "interest_rate":float(modalidades[1][1])
         })
-        # loans.append(modalidades[1])            
     return loans
 
 @app.route('/costumer-loans',methods = ["POST"])
