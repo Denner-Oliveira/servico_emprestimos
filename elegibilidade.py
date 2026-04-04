@@ -46,14 +46,16 @@ def elegibilidade():
 
     req = request.json
     cliente = busca_cliente(req["client_id"])
-    data_nascimento = date.fromisoformat(datetime.strptime(cliente["Data_Nascimento"], "%d/%m/%Y").strftime("%Y-%m-%d"))
-    idade = relativedelta(date.today(),data_nascimento)
-    loans = verifica_elegibilidade(cliente["Renda"],idade.years,cliente["UF"])
+    print(cliente)
+    if cliente:
+        data_nascimento = date.fromisoformat(datetime.strptime(cliente["Data_Nascimento"], "%d/%m/%Y").strftime("%Y-%m-%d"))
+        idade = relativedelta(date.today(),data_nascimento)
+        loans = verifica_elegibilidade(cliente["Renda"],idade.years,cliente["UF"])
 
-    resposta = {
-        "costumer":cliente["Nome"],
-        "loans":loans
-    }
-    
-    # json.dumps(resp,indent=4)
-    return json.dumps(resposta,sort_keys=False,indent=4)#resposta
+        resposta = {
+            "costumer":cliente["Nome"],
+            "loans":loans
+        }
+        return json.dumps(resposta,sort_keys=False,indent=4)#resposta
+    else:
+        return "cliente não encontrado"    

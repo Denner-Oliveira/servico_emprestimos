@@ -2,20 +2,22 @@ from execucao import executa
 import json
 
 def busca_cliente(client_id):
-    resp = {
-            "ID":None,"Nome":None,"CPF":None,"Renda":None,"UF":None,"Data_Nascimento":None
-        }
+    
     params = [int(client_id)]
     query = """SELECT * FROM CLIENTE C WHERE C.ID_CLIENTE = %s"""
     resultado = executa(query = query,params=params,fetch=True)
-    for i,j in enumerate(resp.keys()):        
-        if j == "Renda":
-            resp[j] = float(resultado[0][i])
-        elif j == "Data_Nascimento":
-            resp[j] = resultado[0][i].strftime("%d/%m/%Y")
-        else:
-            resp[j] = resultado[0][i]
-    return resp
+    if resultado:
+        resp = { "ID":None,"Nome":None,"CPF":None,"Renda":None,"UF":None,"Data_Nascimento":None}
+        for i,j in enumerate(resp.keys()):        
+            if j == "Renda":
+                resp[j] = float(resultado[0][i])
+            elif j == "Data_Nascimento":
+                resp[j] = resultado[0][i].strftime("%d/%m/%Y")
+            else:
+                resp[j] = resultado[0][i]
+        return resp
+    else:
+        return None    
 
 def busca_modalidade():
     
@@ -25,4 +27,4 @@ def busca_modalidade():
 
     return resultado
 
-busca_cliente(4)
+busca_cliente(1)

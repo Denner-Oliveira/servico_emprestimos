@@ -8,9 +8,6 @@ def executa(query,params=False,fetch=False):
 
         if fetch:
             resultado = cursor.fetchall()
-            # resultado = []
-            # for x in cursor.fetchone():
-            #     resultado.append(x)
             
         else:
             resultado = None
@@ -24,4 +21,3 @@ def executa(query,params=False,fetch=False):
 
     finally:
         cursor.close()
-        # db.close()
