@@ -24,4 +24,4 @@ def executa(query,params=False,fetch=False):
 
     finally:
         cursor.close()
-        db.close()
+        # db.close()

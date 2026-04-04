@@ -8,7 +8,6 @@ def busca_cliente(client_id):
     params = [int(client_id)]
     query = """SELECT * FROM CLIENTE C WHERE C.ID_CLIENTE = %s"""
     resultado = executa(query = query,params=params,fetch=True)
-    print(resultado)
     for i,j in enumerate(resp.keys()):        
         if j == "Renda":
             resp[j] = float(resultado[0][i])
@@ -20,20 +19,10 @@ def busca_cliente(client_id):
 
 def busca_modalidade():
     
-    resp = {"ID_MODALIDADE":None,"NOME_MODALIDADE":None,"PORCENTAGEM":None}
-    query = """SELECT * FROM MODALIDADE_EMPRESTIMO"""
+    query = """SELECT NO_MODALIDADE, PORCENTAGEM_JUROS FROM MODALIDADE_EMPRESTIMO ORDER BY MODALIDADE_EMPRESTIMO.ID_MODALIDADE"""
 
     resultado = executa(query,fetch=True)
 
-    for modalidade in resultado:
-        for i,j in enumerate(resp):
-            if j == "PORCENTAGEM":
-                resp[i] = float(modalidade[i])
-            else:
-                resp[i] = modalidade[i]
-    print(resp)
-            
+    return resultado
 
-busca_modalidade()
-
-
+busca_cliente(4)
